@@ -3,3 +3,12 @@ h1{font-size:1.75rem;margin-bottom:.25rem}h2{font-size:1.2rem;margin-top:2rem}
 nav a{margin-right:1rem}footer{margin-top:3rem;font-size:.875rem;color:#57606a}
 @media (prefers-color-scheme:dark){body{color:#e6edf3;background:#0d1117}a{color:#58a6ff}footer{color:#8b949e}}
 code{overflow-wrap:anywhere}
+label{display:block;margin-top:.75rem;font-weight:600}label.inline{display:inline;font-weight:400}
+input:not([type=checkbox]){width:100%;box-sizing:border-box;font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:.5rem;margin-top:.25rem}
+button{font:inherit;padding:.5rem .9rem;margin:.75rem .5rem 0 0;cursor:pointer}
+.buttons{display:flex;flex-wrap:wrap}[role=status]{min-height:1.5rem}
+details{margin:.75rem 0}summary{cursor:pointer;font-weight:600}
+.key{font:18px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;letter-spacing:.05em}
+.print-only{display:none}
+@media print{.no-print{display:none!important}.print-only{display:block!important}body{color:#000;background:#fff}}
+.masked{-webkit-text-security:disc;text-security:disc}

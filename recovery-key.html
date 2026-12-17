@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Recovery key · TWT Secure Backup</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="recovery-key.js"></script>
+</head>
+<body>
+<nav class="no-print"><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+<main>
+<h1>Backup recovery key</h1>
+<p class="no-print">This page creates and checks the age encryption key pair that protects TWT backups. Everything runs in this browser tab. The page loads no other site, sends nothing, stores nothing, and forgets the key when you close the tab.</p>
+<p id="status" class="no-print" role="status">Checking this browser…</p>
+<noscript><p>JavaScript is required to compute keys locally.</p></noscript>
+
+<section id="generate" class="no-print" hidden>
+<h2>1. Create a new key pair</h2>
+<p>Only create a new pair when the owner has approved replacing the recovery key. Each press creates a different pair.</p>
+<button type="button" id="create">Create key pair</button>
+<div id="new-key" hidden>
+<label for="new-identity">Private recovery identity (secret)</label>
+<input id="new-identity" class="masked" type="text" autocomplete="off" readonly spellcheck="false" autocapitalize="off">
+<label class="inline"><input type="checkbox" id="reveal"> Show</label>
+<label for="new-recipient">Public recipient (safe to share)</label>
+<input id="new-recipient" type="text" autocomplete="off" readonly spellcheck="false">
+<div class="buttons">
+<button type="button" id="copy-identity">Copy private identity</button>
+<button type="button" id="copy-recipient">Copy public recipient</button>
+<button type="button" id="print">Print recovery sheet</button>
+<button type="button" id="clear">Clear</button>
+</div>
+<p id="save-result" role="status"></p>
+</div>
+</section>
+
+<section id="verify" class="no-print" hidden>
+<h2>2. Check a saved key</h2>
+<p>Use this after saving, and on any replacement device. Copy the identity from your password manager and paste it, or type it from your paper copy as one line in capital letters without the spaces. The page shows the public recipient that the identity belongs to.</p>
+<form id="verify-form" autocomplete="off">
+<label for="saved-identity">Private recovery identity</label>
+<input id="saved-identity" class="masked" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters">
+<label for="expected-recipient">Expected public recipient (optional)</label>
+<input id="expected-recipient" type="text" autocomplete="off" spellcheck="false" placeholder="age1…">
+<div class="buttons">
+<button type="submit">Check</button>
+</div>
+</form>
+<p id="verify-result" role="status"></p>
+</section>
+
+<section class="no-print">
+<h2>3. Save it on your platform</h2>
+<p id="platform-note"></p>
+<details data-platform="apple"><summary>iPhone, iPad or Mac: Apple Passwords</summary>
+<ol>
+<li>Turn off Handoff while you copy the key (iPhone/iPad: Settings → General → AirPlay &amp; Continuity → Handoff; Mac: System Settings → General → AirDrop &amp; Handoff), so Universal Clipboard does not send it to your other devices.</li>
+<li>Select <b>Copy private identity</b>.</li>
+<li>Open the <b>Passwords</b> app (iOS 18, iPadOS 18, macOS 15 or later; earlier versions: Settings → Passwords), tap <b>+</b>, and enter: Website <code>twt-backup-recovery.invalid</code>, User Name <code>twt-backup-recovery</code>, Password: paste. Save.</li>
+<li>Check the saved copy in step 2: open the entry in Passwords, copy the password and paste it.</li>
+<li>Copy some harmless text, then turn Handoff back on if you use it.</li>
+</ol>
+<p>Replacement device: sign in to the same Apple Account with iCloud Keychain (Passwords) syncing on; the entry appears in Passwords. Check it in step 2.</p>
+</details>
+<details data-platform="android"><summary>Android: Google Password Manager</summary>
+<ol>
+<li>Select <b>Copy private identity</b>.</li>
+<li>Open Google Password Manager (Chrome → Settings → Password Manager, or Android Settings → Google → Autofill) and add a password where your version offers an add button: site <code>https://twt-backup-recovery.invalid</code>, username <code>twt-backup-recovery</code>, password: paste. If your version has no add button, use another password manager you already have.</li>
+<li>Check the saved copy in step 2: copy it from the password manager and paste it.</li>
+</ol>
+<p>Replacement device: sign in to the same Google Account with password sync on; the entry appears in Google Password Manager. Check it in step 2.</p>
+</details>
+<details data-platform="windows"><summary>Windows: Microsoft Edge Password Manager</summary>
+<ol>
+<li>Turn off clipboard sync while you copy the key (Settings → System → Clipboard → Clipboard history across your devices: off). Afterwards press Windows+V and select <b>Clear all</b>, because clipboard history keeps copies locally.</li>
+<li>Select <b>Copy private identity</b>, open Edge Settings → Passwords and add it (website <code>https://twt-backup-recovery.invalid</code>, username <code>twt-backup-recovery</code>, password: paste).</li>
+<li>Check the saved copy in step 2.</li>
+<li>Optional local copy: Control Panel → Credential Manager → Windows Credentials → Add a generic credential (address <code>twt-backup-recovery</code>). It stays on that one PC.</li>
+</ol>
+<p>Replacement device: sign in to Edge with the same Microsoft account and password sync on. Microsoft Authenticator no longer stores or fills passwords (ended in 2025), so do not use it for this key.</p>
+</details>
+</section>
+
+<section class="no-print">
+<h2>4. Keep an independent copy</h2>
+<p>Synced password managers survive the loss of a device, but not the loss of the account. Keep a second copy that does not depend on the same account: a printed or handwritten recovery sheet in a safe place, or a second password manager under a different account. A handwritten copy can be checked in step 2: the key has a built-in checksum, so a typo is reported.</p>
+<p>Android keyboards such as Gboard can keep a clipboard history: clear it after copying the key. Save the key under the label <code>twt-backup-recovery.invalid</code>, never under this site: <code>.invalid</code> names can never belong to a real website, so no page can autofill or request the key. This site is shared by all GitHub Pages sites of the account, so no other Pages site of the account may load third-party or unreviewed scripts.</p>
+<p>The GitHub secret is write-only and cannot be read back, so it is not a recovery copy. Never paste the private identity into chat, e-mail, issues or notes apps.</p>
+</section>
+
+<section class="no-print">
+<h2>5. Put it into GitHub</h2>
+<ol>
+<li>Copy the identity from your password manager.</li>
+<li>Repository <b>twt-platform</b> → Settings → Environments → <b>twt-backup-restore</b> → secret <code>TWT_BACKUP_AGE_IDENTITY</code> → edit → paste → Update secret.</li>
+<li>Set the variable <code>TWT_BACKUP_AGE_RECIPIENT</code> to the public recipient wherever it is defined (repository variables and the <b>twt-backup</b> environment).</li>
+<li>Copy some harmless text to clear the clipboard.</li>
+</ol>
+</section>
+
+<section id="sheet" class="print-only" aria-hidden="true">
+<h1>TWT Secure Backup: recovery sheet</h1>
+<p>Keep this sheet private and offline. Anyone holding the identity can decrypt every backup made for this recipient.</p>
+<p>Private recovery identity:</p>
+<p class="key" id="sheet-identity"></p>
+<p>Public recipient:</p>
+<p class="key" id="sheet-recipient"></p>
+<p>Created: <span id="sheet-date"></span>. Check it at technicalworkterms.github.io/twt-secure-backup/recovery-key.html.</p>
+</section>
+</main>
+<footer class="no-print">Published by the GitHub account <a href="https://github.com/TechnicalWorkTerms">TechnicalWorkTerms</a>. Key math: X25519 (RFC 7748) and bech32 (BIP-173), matching the age v1 format.</footer>
+</body>
+</html>
