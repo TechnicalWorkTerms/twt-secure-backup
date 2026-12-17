@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWT Secure Backup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+<h1>TWT Secure Backup</h1>
+<p>TWT Secure Backup is a private, single-operator backup tool for the TWT (TechnicalWorkTerms) learning platform. It is not offered to the public and has no sign-up.</p>
+<h2>What it does</h2>
+<ul>
+<li>Creates a read-only export of the TWT platform's own database and private files.</li>
+<li>Encrypts the export with the operator's public key before it leaves the backup runner.</li>
+<li>Stores the encrypted archive in a folder that the tool creates in the operator's own Google Drive.</li>
+<li>Downloads the archive again and restores it into a fresh, network-isolated database to prove that recovery works.</li>
+</ul>
+<h2>Google account access</h2>
+<p>The tool requests one Google permission: <code>https://www.googleapis.com/auth/drive.file</code>. It can only see and manage files and folders that it created itself. It cannot read, list or change any other file in the operator's Google Drive. The only Google account that authorizes the tool is the operator's own account.</p>
+<p>Read the <a href="privacy.html">Privacy Policy</a> and the <a href="terms.html">Terms of Service</a>.</p>
+<footer>Published by the GitHub account <a href="https://github.com/TechnicalWorkTerms">TechnicalWorkTerms</a>. Effective 17 December 2026.</footer>
+</body>
+</html>
